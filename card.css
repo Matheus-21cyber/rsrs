@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bungee+Tint&family=Kaushan+Script&family=Nanum+Gothic&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img { 
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-image: url(coracao.gif);
+
+}
+section{
+    width: 100%;
+    padding: 20px;
+}
+.swiper { 
+    margin-top: 40px;
+    padding-bottom: 60px;
+    user-select: none;
+}
+
+.swiper-slide {
+    position: relative;
+    height:  500px;
+    border-radius: 30px;
+    overflow: hidden;
+    filter: grayscale(20%) brightness(80%);
+    pointer-events: none;
+    will-change: transform;
+}
+.swiper-slide-active {
+    perspective: 1000;
+    filter: grayscale(0) brightness(100%);
+    pointer-events: auto;
+    padding: 10px 0;
+    transition: all 0.3s ease-in-out;
+}
+
+.swiper-slide-active .card{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.flipped .card {
+    transform: rotateY(180deg);
+}
+
+.swiper-slide .front,
+.swiper-slide .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 30px;
+
+}
+
+.swiper-slide .front::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle closest-side,
+        #658bd9 3px,
+        transparent 3px
+    );
+    background-size: 8px 8px;
+    transition: opacity 0.2s cubic-bezier(0.86, 0, 0.07, 1);
+    opacity: 0.3;
+}
+
+.swiper-slide-active .front::before{
+    opacity: 0;
+
+}
+
+.swiper-slide .back {
+    opacity: 0;
+}
+
+.swiper-slide .back::before {
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(35,35,39,0.7);
+    border-radius: inherit;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    mix-blend-mode: darken;
+}
+
+.swiper-slide-active .back {
+    opacity: 1;
+    transform: rotateY(180deg);
+}
+
+.swiper-slide-active .back p {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: "Nanum Gothic", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #fff;
+    width: 80%;
+}
+
+.swiper-slide img {
+    object-fit: cover;
+    border-radius: 30px;
+    pointer-events: none;
+}
+
+.swiper-slide button{
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%) scale(1);
+    box-shadow: 0 7px 30px 0 rgba(100,100,111,0.2);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    color: #fff;
+    font-family: "Lexend", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    padding: 8px 0;
+    text-align: center;
+    width: 60%;
+    outline: 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 30px;
+    user-select: none;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.swiper-slide-active button {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.swiper-slide button:hover{
+    transform: translateX(-50%) scale(0.98);
+
+}
+.swiper-pagination-bullet {
+    width: 18px;
+    height: 18px;
+    background-color: #7e7e7e;
+    border-radius: 50%;
+    transition: all 0.6s ease-in-out;
+
+}
+
+.swiper-pagination-bullet-active {
+    width: 36px;
+    background-color: #717271;
+    border-radius: 14px;
+}
+
+
+#time-info {
+    position: fixed;
+    top: 590px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 18px;
+    font-family: "Poppins", sans-serif; /* Pode mudar para a fonte de sua preferência */
+    z-index: 999;
+    text-align: center;
+    z-index: 1000;
+}
+
+@media (max-width: 600px) {
+    
+    #time-info{ width: 85%; }
+
+}
+#texto{
+    position: fixed;  /* Torna o elemento fixo na tela, ou seja, ele vai ficar no mesmo lugar mesmo com o scroll */
+    top:30px;
+    width: 100%;
+    font-family: "Poppins", sans-serif;
+    font-weight:50px;
+    font-style: italic;
+    text-align: center;  /* Centraliza o texto dentro do elemento */
+    font-size: 25px;  /* Define o tamanho da fonte */
+    font-weight: bold;  /* Deixa o texto em negrito */
+    color: #ff3366;  /* Cor do texto (vermelho-rosado) */
+    background-color: rgba(0, 0, 0, 0.25);  /* Define a cor de fundo como preto com 50% de transparência */
+    border-radius: 10px;
+    padding: 5px;  /* Adiciona um espaçamento de 10px ao redor do conteúdo do elemento */
+    z-index: 1000;  /* Garante que o elemento fique acima de outros elementos na página (como o carrossel) */
+
+
+}
+
+.botao1 {
+    /* Define o layout flexível para centralizar o conteúdo */
+    display: flex;
+    position: absolute;
+        
+    margin-top: 560px;
+
+    /* Alinha o conteúdo horizontalmente ao centro */
+    justify-content: center;
+
+    /* Alinha o conteúdo verticalmente ao centro */
+    align-items: center;
+
+    /* Adiciona espaçamento interno para aumentar a área clicável */
+    padding: 15px 30px;
+
+    /* Define a cor de fundo do botão */
+    background-color: #df0e0e; /* Verde */
+
+    /* Remove o sublinhado padrão de links */
+    text-decoration: none;
+
+    /* Define a cor do texto como preto */
+    color: rgb(255, 255, 255);
+
+    /* Define a fonte para o texto */
+    font-size: 20px;
+
+    /* Torna o texto em negrito */
+    font-weight: bold;
+
+    /* Define uma borda arredondada para um estilo mais suave */
+    border-radius: 50px;
+
+    /* Define a altura e largura mínimas do link */
+    min-width: 150px;
+    min-height: 50px;
+
+    /* Define a borda do botão (neste caso, sem borda) */
+    border: none;
+
+    /* Aplica uma transição suave para todas as propriedades CSS que mudam, como cor e sombra */
+    transition: all 0.3s ease;
+
+    /* Adiciona uma sombra suave ao redor do botão */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Efeito de hover: quando o usuário passa o mouse sobre o botão */
+.botao1:hover {
+    /* Muda a cor de fundo para um tom mais escuro de verde */
+    background-color: #fd0303;
+
+    /* Aumenta a sombra para dar um efeito de profundidade */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+
+    /* Muda a cor do texto para um tom mais claro */
+    color: #f0f0f0;
+
+    /* Aumenta ligeiramente o tamanho do botão para um efeito de "click" */
+    transform: scale(1.25);
+}
+
+/* Efeito de foco: quando o botão é clicado ou selecionado */
+.botao1:focus {
+    /* Muda a cor da borda quando o botão está em foco */
+    outline: 2px solid #ffffff;
+    
+    /* Aumenta a sombra ainda mais para destacar o botão */
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+     rel="stylesheet"
+     href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="card.css" />    
+    <title>LOVE</title>
+</head>
+<body>
+
+  
+   
+
+   
+     <!-- Seção para exibir o tempo desde o início do namoro -->
+     <div id="time-info">
+        <p id="time-display">Carregando tempo...</p>
+     </div>
+          <div id="texto">
+            <p>💖MATHEUS & VÍTORIA💖</p>
+             </div>
+    
+        <section>
+        <audio preload="auto" autoplay loop>
+            <source src="eu-amo-você.mp3" type="audio/mpeg"> 
+        </audio>
+    
+    
+<div class="swiper"> 
+    <div class="swiper-wrapper">     
+      <div class="swiper-slide">
+        <div class="card">
+        <div class="front">
+            <img src="WhatsApp Image 2025-03-18 at 16.38.45 (1).jpeg" alt="" />
+            <button> ta gostando?  </button>
+        </div>
+        <div class="back">
+            <img src="WhatsApp Image 2025-03-18 at 16.38.45 (1).jpeg" alt="" />
+            <p>
+                Dormir ao seu lado e acordar com você são os momentos que fazem cada dia valer a pena 
+            </p>
+        </div>
+        </div>
+        </div>
+
+        <div class="swiper-slide">
+            <div class="card">
+            <div class="front">
+                <img src="WhatsApp Image 2025-03-18 at 16.38.45 (3).jpeg" alt="" />
+                <button>vai melhorar</button>
+            </div>
+            <div class="back">
+                <img src="WhatsApp Image 2025-03-18 at 16.38.45 (3).jpeg" alt="" />
+                <p>
+                    Quando estou com você, o tempo não existe, só importa o que sinto ao te ter ao meu lado
+                </p>
+            </div>
+            </div>
+            </div>
+
+            <div class="swiper-slide">
+                <div class="card">
+                <div class="front">
+                    <img src="WhatsApp Image 2025-03-18 at 16.38.45 (2).jpeg" alt="" />
+                    <button>eu disse que ia melhorar</button>
+                </div>
+                <div class="back">
+                    <img src="WhatsApp Image 2025-03-18 at 16.38.45 (2).jpeg" alt="" />
+                    <p>
+                        Se eu pudesse viver só para te amar, faria isso sem hesitar
+                    </p>
+                </div>
+                </div>
+                </div>
+
+                <div class="swiper-slide">
+                    <div class="card">
+                    <div class="front">
+                        <img src="WhatsApp Image 2025-03-18 at 16.36.23.jpeg" alt="" />
+                        <button>clica e vem na curiosidade </button>
+                    </div>
+                    <div class="back">
+                        <img src="WhatsApp Image 2025-03-18 at 16.36.23.jpeg" alt="" />
+                        <p>
+                            Amar você apenas nesta vida seria impossível, porque meu coração te escolhe em todas as existências.
+                        </p>
+                    </div>
+                    </div>
+                    </div>
+
+                    <div class="swiper-slide">
+                        <div class="card">
+                        <div class="front">
+                            <img src="WhatsApp Image 2025-03-18 at 16.38.45.jpeg" alt="" />
+                            <button>ta curiosa né </button>
+                        </div>
+                        <div class="back">
+                            <img src="WhatsApp Image 2025-03-18 at 16.38.45.jpeg" alt="" />
+                            <p>
+                                Não importa onde eu vá, esbarrar em você será sempre um novo começo para me apaixonar
+                            </p>
+                        </div>
+                        </div>
+                        </div>
+                       
+                     <div class="swiper-slide">
+                            <div class="card">
+                            <div class="front">
+                                <img src="WhatsApp Image 2025-03-18 at 16.38.46.jpeg" alt="" />
+                                <button>aqui tem mais </button>
+                            </div>
+                            <div class="back">
+                                <img src="WhatsApp Image 2025-03-18 at 16.38.46.jpeg" alt="" />
+                                <p>
+                                    Minha Futura Esposa !!! 
+                                </p>
+                            </div>
+                            </div>
+                            </div>
+    
+    </div>  
+    <div class="swiper-pagination"></div>
+  </div>  
+</section>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Código para atualizar o tempo
+        const startDate = new Date("2024-01-18");
+
+function updateTime() {
+    const currentDate = new Date();
+
+    // Calcular a diferença em anos
+    const years = currentDate.getFullYear() - startDate.getFullYear();
+
+    // Calcular a diferença em meses
+    let months = currentDate.getMonth() - startDate.getMonth();
+    if (months < 0) {
+        months += 12;
+    }
+
+    // Calcular a diferença em dias
+    const startDateAdjusted = new Date(startDate);
+    startDateAdjusted.setFullYear(currentDate.getFullYear(), currentDate.getMonth());
+    const days = Math.floor((currentDate - startDateAdjusted) / (1000 * 60 * 60 * 24));
+
+    const timeDisplay = document.getElementById("time-display");
+    timeDisplay.innerHTML = `Construindo histórias há :<br>${years} ano, ${months} meses e ${days} dias`;
+}
+
+
+
+setInterval(updateTime, 60000);
+updateTime();
+    </script>
+    
+</body>
+</html>

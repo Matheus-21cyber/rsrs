@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+     rel="stylesheet"
+     href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"> 
+    <link rel="stylesheet" href="card.css" />   
+    
+    <title>LOVE</title>
+    <style>
+
+        body{
+            background-image: url(coracao.gif);
+            background-position: center center; /* Centraliza a imagem */
+            background-attachment: fixed; /* A imagem de fundo fica fixa ao rolar */
+            background-repeat: no-repeat; /* Impede que a imagem se repita */
+            background-size: cover; /* Faz a imagem cobrir toda a tela */
+            display: flex;
+            justify-content: center; /* Centraliza horizontalmente */
+            align-items: flex-start; /* Alinha a caixa de texto um pouco mais para cima */
+            height: 100vh; /* Ocupa toda a altura da tela */
+            margin: 0; /* Remove a margem padrão */
+            font-family: 'Roboto', sans-serif; /* Fonte padrão */
+            background-color: #020101; /* Cor de fundo suave */
+            overflow: hidden; /* Evita rolagem se necessário */
+        }
+
+        .text-box {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 20px; /* Aumentei a margem superior para dar mais espaçamento */
+            height: 570px; /* Ajustei a altura para ser um pouco menor */
+            width: 100%; /* Largura máxima ocupando 100% da área disponível */
+            max-width: 385px; /* Ajustei a largura máxima para um tamanho mais adequado */
+            padding: 35px 2px 2px 2px; /* Adicionei mais espaço no topo da caixa para dar esse efeito */
+            border-radius: 15px; /* Borda mais suave e arredondada */
+            box-shadow: 1px 4px 30px rgb(255, 255, 255); /* Sombra mais sutil e suave */
+            text-align: center;
+            margin-left: auto; /* Centraliza a caixa horizontalmente */
+            margin-right: auto; /* Centraliza a caixa horizontalmente */
+            box-sizing: border-box; /* Garante que o padding e as bordas não quebrem o layout */
+            
+        }
+        .typing-text {
+            width: 100%; /* A largura do elemento ocupa 100% do seu contêiner pai */
+            font-family: 'Roboto', sans-serif; /* Define a fonte como uma fonte monoespaçada (como o estilo de digitação em máquinas de escrever) */
+            font-size: 1.6rem; /* Define o tamanho da fonte como 2 rem (relativo ao tamanho da fonte do elemento pai) */
+            white-space: pre-wrap; /* Permite quebras de linha, preservando os espaços em branco como no código fonte */
+            word-wrap: break-word; /* Faz com que palavras longas quebrem para a próxima linha se não couberem na largura do elemento */
+            word-break: break-word; /* Garante que palavras longas, sem espaço, quebrem na largura do contêiner */
+            color: rgb(255, 255, 255); /* Define a cor do texto como branco */
+            display: inline-block; /* Define o elemento como um bloco inline, permitindo que ele seja alinhado ao texto normal */
+            border-right: 2px solid rgb(255, 255, 255); /* Adiciona um "cursor" visual no estilo de digitação com uma borda direita */
+            overflow: hidden; /* Esconde o conteúdo que ultrapassar a largura do contêiner */
+            animation: typing 10s steps(50) 1s forwards, blinking 10s step-end infinite; /* Aplica duas animações: uma de digitação e outra de piscada */
+}
+
+       @media (max-width: 600px) {
+            .text-box {
+                width: 100%; /* Reduz a largura do texto em telas pequenas */
+            }
+            .typing-text {
+                font-size: 1.6rem; /* Diminui o tamanho da fonte */
+            }
+        }
+
+        /* Definindo a animação de digitação */
+        @keyframes typing {
+            from {
+                width: 0; /* Começa sem texto */
+            }
+            to {
+                width: 100%; /* A largura final é 100% do conteúdo */
+            }
+        }
+
+        /* Animação do "blinking" do cursor */
+        @keyframes blinking {
+            50% {
+                border-color: transparent;
+            }
+        }
+        .typing-text {
+            animation: typing 3s steps(50) 5s forwards, blinking 10s step-end infinite;
+        }
+
+    
+    
+    </style>
+
+    </head>
+    <body >
+
+        <div class="text-box">
+            <div id="text" class="typing-text"></div>
+        </div> 
+        
+        <a class="botao1"  href="love.html" > 
+        SURPRESA </a> 
+
+        <script>
+            // Texto com quebras de linha (representadas por <br>)
+            const text ="💖 Oi oi, Amor 💖<br><br> Fiz um mistério só para você!<br> <br>Quantas vezes eu te disse que nosso amor é eterno? Então... <br><br>decidi imortalizá-lo!!!<br> <br>Bem aqui, nesse mundão da internet<br> A  nossa vida de casal. <br> <br>O digital só pode perpetuar<br> o que já existe no real!<br><br>⬇⬇⬇⬇⬇⬇⬇⬇⬇ ";  let i = 0; // Variável para controlar o índice dos caracteres
+            const speed = 125; // Velocidade da digitação (em milissegundos)
+            const textElement = document.getElementById("text");
+    
+            // Função para simular a digitação
+            function typeWriter() {
+                if (i < text.length) {
+                    if (text.charAt(i) === "<") {
+                        // Encontra a tag <br> e a insere no conteúdo
+                        let tag = "";
+                        while (text.charAt(i) !== ">") {
+                            tag += text.charAt(i);
+                            i++;
+                        }
+                        tag += ">";
+                        textElement.innerHTML += tag; // Adiciona a tag de quebra de linha
+                        i++; // Move para o próximo caractere após o >
+                    } else {
+                        textElement.innerHTML += text.charAt(i); // Adiciona o próximo caractere
+                        i++;
+                    }
+                    setTimeout(typeWriter, speed); // Chama a função recursivamente para o próximo caractere
+                }
+            }
+            // Inicia a animação
+            
+            typeWriter();
+        </script>
+       
+    
+</body>
+</html>
